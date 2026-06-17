@@ -1,0 +1,174 @@
+/* === RESET & BASE === */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #0b0e18;
+    font-family: 'Space Grotesk', sans-serif;
+    padding: 1rem;
+    transition: background 0.6s ease;
+}
+
+/* === BODY COLOR STATES (dle teploty) === */
+body.cold   { background: #080d1a; }
+body.warm   { background: #0b100e; }
+body.hot    { background: #180b08; }
+
+/* === CARD === */
+.card {
+    background: #141824;
+    border: 1px solid #1f2740;
+    border-radius: 20px;
+    padding: 2.5rem 2.5rem 2rem;
+    width: 100%;
+    max-width: 400px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.5);
+}
+
+/* === EYEBROW LABEL === */
+.label {
+    font-size: 0.65rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: #4a6080;
+    text-transform: uppercase;
+}
+
+/* === RESULT h1 === */
+h1#result {
+    font-size: 3.8rem;
+    font-weight: 700;
+    color: #dde3f0;
+    letter-spacing: -0.02em;
+    transition: color 0.4s ease;
+    min-height: 1.2em;
+    text-align: center;
+}
+
+/* === TEMPERATURE COLOR CLASSES === */
+h1#result.cold { color: #5ab4ff; }
+h1#result.warm { color: #a8d5a2; }
+h1#result.hot  { color: #ff6b35; }
+
+/* === THERMOMETER BAR === */
+.thermo-bar {
+    width: 100%;
+    height: 4px;
+    background: #1f2740;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+#thermo-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 2px;
+    background: #4a6080;
+    transition: width 0.5s ease, background 0.5s ease;
+}
+
+#thermo-fill.cold { background: linear-gradient(90deg, #1a4a7a, #5ab4ff); }
+#thermo-fill.warm { background: linear-gradient(90deg, #2a5a40, #a8d5a2); }
+#thermo-fill.hot  { background: linear-gradient(90deg, #7a2a10, #ff6b35); }
+
+/* === HINT TEXT === */
+.hint {
+    font-size: 0.8rem;
+    color: #4a6080;
+    text-align: center;
+    min-height: 1.2em;
+    transition: color 0.3s;
+}
+
+/* === FORM === */
+form {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.input-wrap {
+    position: relative;
+    width: 100%;
+}
+
+input#celsius {
+    width: 100%;
+    background: #0f1320;
+    border: 1px solid #1f2740;
+    border-radius: 10px;
+    color: #dde3f0;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.1rem;
+    padding: 0.85rem 3rem 0.85rem 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    -moz-appearance: textfield;
+}
+
+input#celsius::-webkit-outer-spin-button,
+input#celsius::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+}
+
+input#celsius::placeholder { color: #2d3a52; }
+
+input#celsius:focus {
+    border-color: #3a5080;
+}
+
+.unit {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #4a6080;
+    font-size: 0.9rem;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+input[type="submit"] {
+    width: 100%;
+    background: #1e2d50;
+    border: 1px solid #2a3f70;
+    border-radius: 10px;
+    color: #7aabff;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    padding: 0.85rem;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+input[type="submit"]:hover {
+    background: #253660;
+    border-color: #3a5090;
+    color: #aac8ff;
+}
+
+input[type="submit"]:active {
+    transform: scale(0.98);
+}
+
+/* === FORMULA FOOTER === */
+.formula {
+    font-size: 0.72rem;
+    color: #2d3a52;
+    letter-spacing: 0.05em;
+    margin-top: 0.25rem;
+}
